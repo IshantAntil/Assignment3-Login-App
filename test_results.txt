@@ -1,0 +1,22 @@
+test_tc01_empty_email_is_rejected (test_black_box.LoginBlackBoxTests.test_tc01_empty_email_is_rejected) ... ok
+test_tc02_email_without_at_symbol_is_rejected (test_black_box.LoginBlackBoxTests.test_tc02_email_without_at_symbol_is_rejected) ... ok
+test_tc03_email_with_consecutive_dots_is_rejected (test_black_box.LoginBlackBoxTests.test_tc03_email_with_consecutive_dots_is_rejected) ... ok
+test_tc04_normal_valid_email_is_accepted (test_black_box.LoginBlackBoxTests.test_tc04_normal_valid_email_is_accepted) ... ok
+test_tc05_email_length_119_is_accepted (test_black_box.LoginBlackBoxTests.test_tc05_email_length_119_is_accepted) ... ok
+test_tc06_email_length_120_is_accepted (test_black_box.LoginBlackBoxTests.test_tc06_email_length_120_is_accepted) ... ok
+test_tc07_email_length_121_is_rejected (test_black_box.LoginBlackBoxTests.test_tc07_email_length_121_is_rejected) ... ok
+test_tc08_empty_password_is_rejected (test_black_box.LoginBlackBoxTests.test_tc08_empty_password_is_rejected) ... ok
+test_tc09_password_length_7_is_rejected (test_black_box.LoginBlackBoxTests.test_tc09_password_length_7_is_rejected) ... ok
+test_tc10_password_length_8_is_accepted (test_black_box.LoginBlackBoxTests.test_tc10_password_length_8_is_accepted) ... ok
+test_tc11_password_length_128_is_accepted (test_black_box.LoginBlackBoxTests.test_tc11_password_length_128_is_accepted) ... ok
+test_tc12_password_length_129_is_rejected (test_black_box.LoginBlackBoxTests.test_tc12_password_length_129_is_rejected) ... ok
+test_tc13_valid_login_opens_dashboard (test_black_box.LoginBlackBoxTests.test_tc13_valid_login_opens_dashboard) ... ok
+test_tc14_wrong_password_is_rejected (test_black_box.LoginBlackBoxTests.test_tc14_wrong_password_is_rejected) ... ok
+test_tc15_unregistered_email_is_rejected (test_black_box.LoginBlackBoxTests.test_tc15_unregistered_email_is_rejected) ... ok
+test_tc16_email_spaces_and_case_are_normalized (test_black_box.LoginBlackBoxTests.test_tc16_email_spaces_and_case_are_normalized) ... ok
+test_tc17_unauthorized_dashboard_access_is_blocked (test_black_box.LoginBlackBoxTests.test_tc17_unauthorized_dashboard_access_is_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.406s
+
+OK

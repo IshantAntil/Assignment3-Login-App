@@ -127,3 +127,31 @@ The first AI-generated version passed these manual test cases, and they should s
 | Valid login opens dashboard | Register a user, then log in with the registered email address and correct password. | The user is redirected to `/dashboard`, and the dashboard displays the logged-in username. |
 | Incorrect password is rejected | Try to log in with a registered email address and the wrong password. | The login page shows a clear error message: `Incorrect email address or password.` |
 | Unauthorized dashboard access is blocked | Open `/dashboard` without being logged in. | The user is redirected to `/login` and shown a friendly message asking them to log in. |
+
+## Assignment 3 Black-Box Testing
+
+The Assignment 3 update adds automated black-box test cases using Python's built-in
+`unittest` module. The tests cover Equivalence Partitioning and Boundary Value
+Analysis for email validation, password validation, valid login, invalid login,
+and input-length boundaries.
+
+Run the tests from the project folder:
+
+```powershell
+python -m unittest -v test_black_box.py
+```
+
+The final test run contains 17 test cases and all tests pass. The saved console
+output is available in `test_results.txt`.
+
+### Git Workflow
+
+The Assignment 3 work is stored in the branch:
+
+```text
+bugfix/black-box-testing
+```
+
+The branch contains separate commits for the tests, validation fix, and
+documentation. Push both `main` and the feature branch, create a Pull Request,
+add two self-review comments, and merge the Pull Request after review.
