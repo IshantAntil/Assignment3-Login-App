@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from functools import wraps
 import os
 import re
@@ -9,7 +10,10 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(BASE_DIR, "users.db")
-EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+EMAIL_PATTERN = re.compile(
+    r"^[A-Za-z0-9.!#$%&'()*+/=?^_`{|}~-]+@"
+    r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$"
+)
 MAX_USERNAME_LENGTH = 50
 MAX_EMAIL_LENGTH = 120
 MAX_PASSWORD_LENGTH = 128
@@ -25,10 +29,14 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = False
 
 
+@contextmanager
 def get_db_connection():
     connection = sqlite3.connect(DATABASE)
     connection.row_factory = sqlite3.Row
-    return connection
+    try:
+        yield connection
+    finally:
+        connection.close()
 
 
 def init_db():
@@ -77,7 +85,29 @@ def login_required(view_function):
 
 
 def is_valid_email(email):
-    return bool(EMAIL_PATTERN.match(email))
+    """Return True when the email has a reasonable structure for this project."""
+    if not EMAIL_PATTERN.fullmatch(email):
+        return False
+
+    # Dots cannot be repeated or placed at the ends of the local part.
+    if ".." in email:
+        return False
+
+    local_part, domain_part = email.rsplit("@", 1)
+    if local_part.startswith(".") or local_part.endswith("."):
+        return False
+
+    # Domain labels cannot begin or end with a hyphen.
+    domain_labels = domain_part.split(".")
+    if any(label.startswith("-") or label.endswith("-") for label in domain_labels):
+        return False
+
+    # Require a top-level domain with at least two alphabetic characters.
+    top_level_domain = domain_labels[-1]
+    if len(top_level_domain) < 2 or not top_level_domain.isalpha():
+        return False
+
+    return True
 
 
 def is_debug_enabled():
@@ -165,6 +195,10 @@ def login():
 
         if not is_valid_email(email):
             flash("Please enter a valid email address.", "error")
+            return render_template("login.html", email=email)
+
+        if len(password) < 8:
+            flash("Password must contain at least 8 characters.", "error")
             return render_template("login.html", email=email)
 
         if len(password) > MAX_PASSWORD_LENGTH:
