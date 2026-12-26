@@ -22,8 +22,8 @@ MAX_PASSWORD_LENGTH = 128
 app = Flask(__name__)
 
 # Use SECRET_KEY from the environment in real deployments.
-# This fallback is for local student development only and must not be used in production.
-app.secret_key = os.environ.get("SECRET_KEY", "assignment-2-development-secret-key")
+# A random key is generated for local runs when SECRET_KEY is not set.
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32).hex()
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = False
