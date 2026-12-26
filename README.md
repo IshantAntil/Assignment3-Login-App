@@ -52,7 +52,7 @@ The SQLite database file `users.db` is created automatically the first time the 
 Open PowerShell in the project folder:
 
 ```powershell
-cd C:\Users\Ishan\Desktop\Assignment2_Login_App
+cd Assignment3-Login-App
 ```
 
 Create a virtual environment:
