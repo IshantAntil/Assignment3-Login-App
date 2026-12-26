@@ -116,7 +116,7 @@ http://127.0.0.1:5000
 - SQLite queries use placeholders instead of string formatting.
 - Database errors are handled with friendly messages instead of technical details.
 - The dashboard route uses a login-required wrapper to prevent unauthorized access.
-- The Flask secret key should be set with the `SECRET_KEY` environment variable for production. The included fallback is only for local development.
+- The Flask secret key should be set with the `SECRET_KEY` environment variable for production. Set SECRET_KEY in your environment before running the app.
 
 ## Testing the App
 
